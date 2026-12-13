@@ -72,7 +72,7 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
                     this.renderLogBody();
                 }
             } catch (e) {
-                this.loadError = 'Fehler beim Laden der Log-Datei aus data/logs.';
+                this.loadError = 'Error loading log file from data/logs.';
                 if (this.isRendered()) {
                     this.$el.find('[data-role="log-content"]').html(
                         '<div class="alert alert-danger">' + this.escapeHtml(this.loadError) + '</div>'
@@ -111,23 +111,23 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
 
             if (sel) {
                 const todayBadge = sel.isToday
-                    ? ' <span class="dbm-badge dbm-badge-dql">Heute</span>'
+                    ? ' <span class="dbm-badge dbm-badge-dql">Today</span>'
                     : '';
-                html += '<span class="dbm-pill"><span class="fas fa-file-alt"></span> Datei: <code>' +
+                html += '<span class="dbm-pill"><span class="fas fa-file-alt"></span> File: <code>' +
                     this.escapeHtml(sel.fileName) + '</code>' + todayBadge + '</span>';
-                html += '<span class="dbm-pill">Größe: <strong>' +
+                html += '<span class="dbm-pill">Size: <strong>' +
                     this.escapeHtml(this.formatBytes(sel.sizeBytes)) + '</strong></span>';
                 if (sel.modifiedAt) {
-                    html += '<span class="dbm-pill">Geändert: <strong>' +
+                    html += '<span class="dbm-pill">Modified: <strong>' +
                         this.escapeHtml(sel.modifiedAt) + '</strong></span>';
                 }
             } else {
-                html += '<span class="dbm-pill">Verzeichnis: <code>' +
+                html += '<span class="dbm-pill">Directory: <code>' +
                     this.escapeHtml(data.logDirectory || 'data/logs') + '</code></span>';
             }
 
             if (data.serverTime) {
-                html += '<span class="dbm-pill">Stand: <strong>' +
+                html += '<span class="dbm-pill">Updated: <strong>' +
                     this.escapeHtml(data.serverTime) + '</strong></span>';
             }
 
@@ -142,29 +142,29 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
 
             if (data.todayLogExists === false && data.expectedTodayFiles && data.expectedTodayFiles.length) {
                 html += '<div class="alert alert-info" style="margin-bottom:12px;">';
-                html += '  <strong>Hinweis:</strong> Für heute existiert noch keine Datei <code>' +
-                    this.escapeHtml(data.expectedTodayFiles[0]) + '</code> (bzw. <code>' +
+                html += '  <strong>Note:</strong> No log file exists for today yet (<code>' +
+                    this.escapeHtml(data.expectedTodayFiles[0]) + '</code> or <code>' +
                     this.escapeHtml(data.expectedTodayFiles[1]) + '</code>). ';
                 if (data.selectedFile) {
-                    html += 'Angezeigt wird die aktuellste vorhandene Log-Datei <code>' +
+                    html += 'Showing the most recent available log file: <code>' +
                         this.escapeHtml(data.selectedFile.fileName) + '</code>.';
                 } else {
-                    html += 'Im Verzeichnis <code>' + this.escapeHtml(data.logDirectory || 'data/logs') +
-                        '</code> sind derzeit keine <code>.log</code>-Dateien vorhanden.';
+                    html += 'There are currently no <code>.log</code> files in <code>' +
+                        this.escapeHtml(data.logDirectory || 'data/logs') + '</code>.';
                 }
                 html += '</div>';
             }
 
             html += '<div class="dbm-toolbar">';
             html += '  <div class="dbm-toolbar-group">';
-            html += '    <label style="margin:0;">Log-Datei:</label>';
+            html += '    <label style="margin:0;">Log file:</label>';
             html += '    <select class="form-control input-sm dbm-select-table" data-role="log-file-select">';
             if (!files.length) {
-                html += '      <option value="">(Keine .log-Dateien gefunden)</option>';
+                html += '      <option value="">(No .log files found)</option>';
             } else {
                 for (const f of files) {
                     const selected = this.selectedFile === f.fileName ? ' selected' : '';
-                    const tag = f.isToday ? ' [Heute]' : '';
+                    const tag = f.isToday ? ' [Today]' : '';
                     const label = f.fileName + tag + ' (' + this.formatBytes(f.sizeBytes) + ')';
                     html += '      <option value="' + this.escapeHtml(f.fileName) + '"' + selected + '>' +
                         this.escapeHtml(label) + '</option>';
@@ -172,7 +172,7 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
             }
             html += '    </select>';
 
-            html += '    <label style="margin:0;">Letzte Zeilen:</label>';
+            html += '    <label style="margin:0;">Last lines:</label>';
             html += '    <select class="form-control input-sm" data-role="log-lines-select" style="width:95px;">';
             for (const n of [100, 250, 500, 1000, 2500]) {
                 const selected = Number(this.lineLimit) === n ? ' selected' : '';
@@ -183,10 +183,10 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
             html += '    <label style="margin:0;">Auto-Refresh:</label>';
             html += '    <select class="form-control input-sm" data-role="log-autorefresh-select" style="width:120px;">';
             const refreshOpts = [
-                {val: 0, label: 'Manuell'},
-                {val: 5, label: 'Alle 5 Sek.'},
-                {val: 10, label: 'Alle 10 Sek.'},
-                {val: 30, label: 'Alle 30 Sek.'},
+                {val: 0, label: 'Manual'},
+                {val: 5, label: 'Every 5s'},
+                {val: 10, label: 'Every 10s'},
+                {val: 30, label: 'Every 30s'},
             ];
             for (const opt of refreshOpts) {
                 const selected = Number(this.autoRefreshSeconds) === opt.val ? ' selected' : '';
@@ -200,20 +200,20 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
             html += '    <button type="button" class="btn btn-default btn-sm" data-action="download-log"' +
                 (!data.selectedFile ? ' disabled' : '') + '><span class="fas fa-download"></span> Download (Tail)</button>';
             html += '    <button type="button" class="btn btn-primary btn-sm" data-action="refresh-log">' +
-                '<span class="fas fa-sync-alt"></span> Aktualisieren</button>';
+                '<span class="fas fa-sync-alt"></span> Refresh</button>';
             html += '  </div>';
             html += '</div>';
 
             html += '<div class="dbm-toolbar" style="margin-bottom:10px;">';
             html += '  <div class="dbm-toolbar-group">';
             html += '    <input type="text" class="form-control input-sm dbm-search-input" ' +
-                'data-role="log-search" placeholder="Suche in Zeitstempel, Level, Meldung, Stacktrace..." ' +
+                'data-role="log-search" placeholder="Search timestamp, level, message, stack trace..." ' +
                 'value="' + this.escapeHtml(this.searchText) + '">';
             html += '  </div>';
             html += '  <div class="dbm-toolbar-group" data-role="log-mode-buttons">';
-            html += this.renderModeButton('entries-desc', 'Einträge (Neueste oben)');
-            html += this.renderModeButton('raw-desc', 'Rohzeilen (Ende oben)');
-            html += this.renderModeButton('raw-asc', 'Chronologisch (Ende unten)');
+            html += this.renderModeButton('entries-desc', 'Entries (Newest first)');
+            html += this.renderModeButton('raw-desc', 'Raw lines (End first)');
+            html += this.renderModeButton('raw-asc', 'Chronological (End at bottom)');
             html += '  </div>';
             html += '</div>';
 
@@ -259,15 +259,15 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
 
             let levelHtml = '<div class="dbm-toolbar-group">';
             if (this.viewMode === 'entries-desc') {
-                levelHtml += levelBtn('all', 'Alle', counts.all);
-                levelHtml += levelBtn('error', 'Fehler (CRITICAL / ERROR)', counts.error);
-                levelHtml += levelBtn('warning', 'Warnungen', counts.warning);
+                levelHtml += levelBtn('all', 'All', counts.all);
+                levelHtml += levelBtn('error', 'Errors (CRITICAL / ERROR)', counts.error);
+                levelHtml += levelBtn('warning', 'Warnings', counts.warning);
                 levelHtml += levelBtn('info', 'Info / Notice', counts.info);
                 levelHtml += levelBtn('debug', 'Debug', counts.debug);
             } else {
-                levelHtml += '<span class="text-muted small">Angezeigte Zeilen vom Dateiende: <strong>' +
+                levelHtml += '<span class="text-muted small">Lines shown from end of file: <strong>' +
                     (data.returnedLineCount || 0) + '</strong>' +
-                    (data.truncatedBytes ? ' (Scan-Limit 4 MB erreicht)' : '') + '</span>';
+                    (data.truncatedBytes ? ' (4 MB scan limit reached)' : '') + '</span>';
             }
             levelHtml += '</div>';
 
@@ -276,7 +276,7 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
             const wrap = this.$el.find('[data-role="log-entries-wrap"]');
 
             if (!data.selectedFile) {
-                wrap.html('<div class="text-muted">Keine Log-Datei ausgewählt oder vorhanden.</div>');
+                wrap.html('<div class="text-muted">No log file selected or available.</div>');
                 return;
             }
 
@@ -289,8 +289,8 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
                     : rawList;
 
                 if (!filteredLines.length) {
-                    wrap.html('<div class="text-muted">Keine passenden Log-Zeilen in den letzten ' +
-                        Number(this.lineLimit) + ' Zeilen gefunden.</div>');
+                    wrap.html('<div class="text-muted">No matching log lines found in the last ' +
+                        Number(this.lineLimit) + ' lines.</div>');
                     return;
                 }
 
@@ -334,8 +334,8 @@ define('database-manager:views/admin/log-viewer', ['view'], function (View) {
             });
 
             if (!filteredEntries.length) {
-                wrap.html('<div class="text-muted">Keine passenden Log-Einträge in den letzten ' +
-                    Number(this.lineLimit) + ' Zeilen gefunden.</div>');
+                wrap.html('<div class="text-muted">No matching log entries found in the last ' +
+                    Number(this.lineLimit) + ' lines.</div>');
                 return;
             }
 
