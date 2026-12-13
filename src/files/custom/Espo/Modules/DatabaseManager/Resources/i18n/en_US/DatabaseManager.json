@@ -1,0 +1,14 @@
+{
+    "labels": {
+        "Database Manager": "Database Manager",
+        "Execution Log": "Execution Log",
+        "Tables": "Tables",
+        "Columns": "Columns",
+        "Indexes": "Indexes",
+        "Query Table": "Query Table",
+        "SQL Console": "SQL Console",
+        "Refresh": "Refresh",
+        "Clear Cache": "Clear Cache",
+        "Rebuild": "Rebuild"
+    }
+}

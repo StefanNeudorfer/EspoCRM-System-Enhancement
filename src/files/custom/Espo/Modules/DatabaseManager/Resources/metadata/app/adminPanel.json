@@ -1,0 +1,22 @@
+{
+    "databaseManager": {
+        "label": "Database Management",
+        "order": 27,
+        "itemList": [
+            {
+                "url": "#Admin/databaseManager",
+                "label": "Database Manager",
+                "iconClass": "fas fa-database",
+                "description": "databaseManagerDescription",
+                "view": "database-manager:views/admin/database-manager"
+            },
+            {
+                "url": "#Admin/logViewer",
+                "label": "Execution Log",
+                "iconClass": "fas fa-file-alt",
+                "description": "logViewerDescription",
+                "view": "database-manager:views/admin/log-viewer"
+            }
+        ]
+    }
+}

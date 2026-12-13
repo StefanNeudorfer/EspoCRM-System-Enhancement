@@ -1,0 +1,11 @@
+{
+    "labels": {
+        "Database Management": "Database & System Management",
+        "Database Manager": "Database Manager",
+        "Execution Log": "Execution Log"
+    },
+    "descriptions": {
+        "databaseManagerDescription": "Inspect tables, columns, indexes, query tables and execute SQL (DML & DDL) on MySQL, MariaDB and PostgreSQL — Stefan Th. Neudorfer Software & Consulting GmbH",
+        "logViewerDescription": "View and refresh the current execution and error log under data/logs — Stefan Th. Neudorfer Software & Consulting GmbH"
+    }
+}

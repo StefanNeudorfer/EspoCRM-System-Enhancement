@@ -1,0 +1,37 @@
+[
+    {
+        "route": "/DatabaseManager/overview",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\GetOverview"
+    },
+    {
+        "route": "/DatabaseManager/columns",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\GetColumns"
+    },
+    {
+        "route": "/DatabaseManager/indexes",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\GetIndexes"
+    },
+    {
+        "route": "/DatabaseManager/queryTable",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\PostQueryTable"
+    },
+    {
+        "route": "/DatabaseManager/executeSql",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\PostExecuteSql"
+    },
+    {
+        "route": "/DatabaseManager/rebuild",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\PostRebuild"
+    },
+    {
+        "route": "/DatabaseManager/logs",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\DatabaseManager\\Api\\GetLogs"
+    }
+]

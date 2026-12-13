@@ -1,0 +1,463 @@
+.dbm-root {
+    margin-bottom: 24px;
+}
+
+.dbm-header-bar {
+    margin-bottom: 14px;
+}
+
+.dbm-header-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+}
+
+.dbm-connection-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dbm-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dbm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--panel-bg, #f4f5f7);
+    border: 1px solid var(--border-color, #dcdcdc);
+}
+
+.dbm-pill-engine-mysql {
+    color: #1d4ed8;
+    border-color: rgba(29, 78, 216, 0.3);
+    background: rgba(29, 78, 216, 0.08);
+}
+
+.dbm-pill-engine-mariadb {
+    color: #9a3412;
+    border-color: rgba(154, 52, 18, 0.3);
+    background: rgba(154, 52, 18, 0.08);
+}
+
+.dbm-pill-engine-postgresql {
+    color: #047857;
+    border-color: rgba(4, 120, 87, 0.3);
+    background: rgba(4, 120, 87, 0.08);
+}
+
+.dbm-pill-readonly {
+    color: #b45309;
+    border-color: rgba(180, 83, 9, 0.35);
+    background: rgba(245, 158, 11, 0.14);
+}
+
+.dbm-tabs {
+    margin-bottom: 14px;
+}
+
+.dbm-tab-badge {
+    margin-left: 4px;
+    font-size: 11px;
+}
+
+.dbm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.dbm-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.dbm-search-input {
+    min-width: 240px;
+}
+
+.dbm-select-table {
+    min-width: 280px;
+    max-width: 420px;
+}
+
+.dbm-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 4px;
+}
+
+.dbm-table {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.dbm-table thead th {
+    white-space: nowrap;
+    vertical-align: middle;
+    background: var(--table-header-bg, rgba(128, 128, 128, 0.06));
+}
+
+.dbm-table tbody td {
+    vertical-align: middle;
+}
+
+.dbm-sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.dbm-sortable:hover {
+    text-decoration: underline;
+}
+
+.dbm-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+}
+
+.dbm-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 3px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.dbm-badge-entity {
+    color: #1d4ed8;
+    background: rgba(59, 130, 246, 0.14);
+}
+
+.dbm-badge-relation {
+    color: #7e22ce;
+    background: rgba(168, 85, 247, 0.14);
+}
+
+.dbm-badge-unmapped {
+    color: #6b7280;
+    background: rgba(107, 114, 128, 0.14);
+}
+
+.dbm-badge-pk {
+    color: #991b1b;
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.dbm-badge-unique {
+    color: #065f46;
+    background: rgba(16, 185, 129, 0.14);
+}
+
+.dbm-badge-index {
+    color: #1e40af;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.dbm-badge-dql {
+    color: #065f46;
+    background: rgba(16, 185, 129, 0.15);
+}
+
+.dbm-badge-dml {
+    color: #92400e;
+    background: rgba(245, 158, 11, 0.18);
+}
+
+.dbm-badge-ddl {
+    color: #991b1b;
+    background: rgba(239, 68, 68, 0.16);
+}
+
+.dbm-badge-other {
+    color: #4b5563;
+    background: rgba(107, 114, 128, 0.15);
+}
+
+.dbm-null {
+    display: inline-block;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-style: italic;
+    border-radius: 3px;
+    color: var(--text-muted-color, #888);
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.dbm-cell-truncate {
+    max-width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.dbm-cell-truncate:hover {
+    text-decoration: underline dotted;
+}
+
+.dbm-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e0e0e0);
+    background: rgba(128, 128, 128, 0.04);
+}
+
+.dbm-sql-textarea {
+    width: 100%;
+    min-height: 190px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+    tab-size: 4;
+}
+
+.dbm-sql-preview {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e0e0e0);
+    background: rgba(128, 128, 128, 0.05);
+}
+
+.dbm-stmt-card {
+    margin-top: 14px;
+}
+
+.dbm-stmt-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dbm-history-list {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.dbm-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    cursor: pointer;
+}
+
+.dbm-history-item:hover {
+    background: rgba(128, 128, 128, 0.08);
+}
+
+.dbm-history-sql {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dbm-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.dbm-modal-pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 60vh;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+}
+
+.dbm-col-header-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text-muted-color, #777);
+}
+
+.dbm-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dbm-brand-top {
+    display: flex;
+    align-items: center;
+}
+
+.dbm-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted-color, #555);
+    background: var(--panel-bg, rgba(128, 128, 128, 0.08));
+    border: 1px solid var(--border-color, #dcdcdc);
+    text-decoration: none;
+}
+
+.dbm-brand-link:hover,
+.dbm-brand-link:focus {
+    text-decoration: none;
+    border-color: var(--brand-primary, #3b82f6);
+}
+
+.dbm-brand-footer {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color, #e0e0e0);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted-color, #777);
+}
+
+.dbm-brand-sep {
+    opacity: 0.6;
+}
+
+.dbm-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.dbm-log-entry {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: var(--panel-bg, rgba(128, 128, 128, 0.03));
+}
+
+.dbm-log-entry-error {
+    border-left-color: #dc2626;
+    background: rgba(239, 68, 68, 0.04);
+}
+
+.dbm-log-entry-warning {
+    border-left-color: #d97706;
+    background: rgba(245, 158, 11, 0.04);
+}
+
+.dbm-log-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.dbm-log-ts {
+    color: var(--text-muted-color, #6b7280);
+    white-space: nowrap;
+}
+
+.dbm-log-msg {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12.5px;
+    word-break: break-word;
+}
+
+.dbm-log-details {
+    margin: 8px 0 0 0;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 3px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    background: rgba(128, 128, 128, 0.06);
+    max-height: 280px;
+    overflow: auto;
+}
+
+.dbm-log-raw {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 70vh;
+    overflow: auto;
+    padding: 12px;
+    margin: 0;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #e0e0e0);
+    background: rgba(128, 128, 128, 0.05);
+}
+
+.dbm-level-critical {
+    color: #fff;
+    background: #991b1b;
+}
+
+.dbm-level-error {
+    color: #991b1b;
+    background: rgba(239, 68, 68, 0.18);
+}
+
+.dbm-level-warning {
+    color: #92400e;
+    background: rgba(245, 158, 11, 0.2);
+}
+
+.dbm-level-info {
+    color: #1e40af;
+    background: rgba(59, 130, 246, 0.15);
+}
+
+.dbm-level-debug {
+    color: #4b5563;
+    background: rgba(107, 114, 128, 0.16);
+}
