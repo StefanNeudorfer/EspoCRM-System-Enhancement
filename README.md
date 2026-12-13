@@ -1,13 +1,91 @@
 # EspoCRM Extension Package: Database Manager & Execution Log Viewer (`database-manager-1.1.0.zip`)
 
-Komplettes, über den EspoCRM-Administratorbereich installierbares Extension-Package zur Verwaltung von EspoCRM-Datenbanken unter **MySQL**, **MariaDB** und **PostgreSQL** sowie zur Anzeige der aktuellen Ausführungs- und Fehler-Logs.
+[English](#english) | [Deutsch](#deutsch)
 
-## Anbieter / Hersteller
+---
+
+## English
+
+Complete EspoCRM extension package installable through the Administration panel for managing EspoCRM databases on **MySQL**, **MariaDB**, and **PostgreSQL**, and inspecting current execution and error logs.
+
+### Provider / Vendor
 
 **Stefan Th. Neudorfer Software & Consulting GmbH**  
 Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 
-## Installation in EspoCRM
+### Installation in EspoCRM
+
+1. Log in to EspoCRM as an administrator.
+2. Open **Administration → Extensions** (`#Admin/extensions`).
+3. Upload `database-manager-1.1.0.zip` and click **Install**.
+4. Two menu entries will then be available under **Administration → Database & System Management**:
+   - **Database Manager** (`#Admin/databaseManager`)
+   - **Execution Log** (`#Admin/logViewer`)
+
+### Features
+
+1. **Tables Overview**
+   - Displays all physical database tables together with their **EspoCRM name** (`Entity`, `Many-to-Many` relation table, or custom/unmapped SQL table) and physical **table name**.
+   - Shows engine/type, estimated row count, storage size, and collation.
+   - Live search, category filters, and column sorting.
+
+2. **Columns Overview**
+   - Displays all columns with:
+     - **EspoCRM attribute name** (e.g., `assignedUserId`, `name`)
+     - **EspoCRM type** (ORM type and field type if distinct, e.g., `varchar`, `link`, `currency`)
+     - **Column name** in the database (e.g., `assigned_user_id`)
+     - **Column type** in the database (e.g., `varchar(24)`, `character varying(24)`, `numeric(13,4)`)
+   - Shows nullable flag, default value, key (`PRI`, `UNI`), and extra attributes (`auto_increment` / `serial`).
+   - Filterable by a single table or across all tables globally.
+
+3. **Indexes Overview**
+   - Displays all indexes per table or across the entire database (`PRIMARY`, `UNIQUE`, `INDEX`).
+   - Maps index columns to EspoCRM attribute names and cross-checks them with the EspoCRM ORM schema.
+
+4. **Table Query**
+   - Query a specific table with dynamic `WHERE` filters (`=`, `!=`, `LIKE`, `NOT LIKE`, `ILIKE`, `>`, `>=`, `<`, `<=`, `IS NULL`, `IS NOT NULL`, `IN`), sorting (`ASC`/`DESC`), and pagination.
+   - Column headers display both the database column name and the EspoCRM attribute name.
+   - Displays the generated SQL (with a shortcut to open it in the SQL Console) and supports CSV export.
+
+5. **SQL Console (DQL, DML & DDL)**
+   - Execute custom SQL statements (`SELECT`, `SHOW`, `EXPLAIN`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, etc.).
+   - Supports multi-statement scripts (dialect-aware for MySQL/MariaDB backticks and PostgreSQL `$$...$$` dollar-quoting).
+   - Optional transaction wrapping, confirmation prompt before destructive DML/DDL statements, result export (CSV/JSON), execution time in milliseconds, and an automatic EspoCRM rebuild prompt after DDL changes.
+
+6. **Execution Log (`#Admin/logViewer`)**
+   - Automatically opens the current day's log file under `data/logs` (supports both `espo-YYYY-MM-DD.log` and `espo-YYYY_MM_DD.log`, as well as any other `.log` files in the directory).
+   - Memory-efficiently reads **from the last lines** of the file (`100` to `2,500` lines) and displays the **newest entries at the top** by default (with multi-line stack traces kept intact).
+   - Manual refresh via **Refresh** plus optional auto-refresh (`Every 5 / 10 / 30 sec`), level filters (`CRITICAL/ERROR`, `WARNING`, `INFO`, `DEBUG`), full-text search, and tail download.
+
+### Compatibility & Security
+
+- **EspoCRM**: `>= 8.0.0` (including v8, v9, v10)
+- **PHP**: `>= 8.1.0`
+- **Databases**: MySQL, MariaDB, PostgreSQL
+- **Access Control**: All API endpoints enforce `User::isAdmin()`.
+- **Optional switches in `data/config.php`**:
+  - `'databaseManagerReadOnly' => true` – disables the SQL Console (DML/DDL) while keeping read-only inspection and table queries available.
+  - `'databaseManagerDisabled' => true` – disables all module endpoints.
+
+### Building & Testing the Package
+
+```bash
+python3 build_package.py
+python3 -m unittest discover -s tests -v
+```
+
+---
+
+## Deutsch
+
+Komplettes, über den EspoCRM-Administratorbereich installierbares Extension-Package zur Verwaltung von EspoCRM-Datenbanken unter **MySQL**, **MariaDB** und **PostgreSQL** sowie zur Anzeige der aktuellen Ausführungs- und Fehler-Logs.
+
+### Anbieter / Hersteller
+
+**Stefan Th. Neudorfer Software & Consulting GmbH**  
+Web: [https://www.neudorfer.de](https://www.neudorfer.de)
+
+### Installation in EspoCRM
 
 1. In EspoCRM als Administrator anmelden.
 2. **Administration → Erweiterungen** (`#Admin/extensions`) öffnen.
@@ -16,7 +94,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
    - **Datenbank-Manager** (`#Admin/databaseManager`)
    - **Ausführungs-Log** (`#Admin/logViewer`)
 
-## Funktionsumfang
+### Funktionsumfang
 
 1. **Tabellen-Übersicht**
    - Anzeige aller physischen Datenbank-Tabellen mit zugehörigem **EspoCRM-Namen** (`Entity`, `Many-to-Many`-Beziehungstabelle oder sonstige SQL-Tabelle) und physischem **Tabellennamen**.
@@ -51,7 +129,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
    - Liest speicherschonend **von den letzten Zeilen aus** (`100` bis `2.500` Zeilen) und zeigt standardmäßig die **neuesten Einträge oben** (inkl. zugehöriger Stacktraces).
    - Manuelle Aktualisierung über **Aktualisieren** sowie optionales Auto-Refresh (`Alle 5 / 10 / 30 Sek.`), Level-Filter (`CRITICAL/ERROR`, `WARNING`, `INFO`, `DEBUG`), Volltextsuche und Tail-Download.
 
-## Kompatibilität & Sicherheit
+### Kompatibilität & Sicherheit
 
 - **EspoCRM**: `>= 8.0.0` (inkl. v8, v9, v10)
 - **PHP**: `>= 8.1.0`
@@ -61,7 +139,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
   - `'databaseManagerReadOnly' => true` – sperrt die SQL-Konsole (DML/DDL) und erlaubt nur lesende Inspektion & Tabellen-Abfragen.
   - `'databaseManagerDisabled' => true` – deaktiviert sämtliche Endpunkte des Moduls.
 
-## Paket selbst neu bauen & prüfen
+### Paket selbst neu bauen & prüfen
 
 ```bash
 python3 build_package.py
