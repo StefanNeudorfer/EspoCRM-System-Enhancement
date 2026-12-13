@@ -1,4 +1,4 @@
-# EspoCRM Extension Package: Database Manager & Execution Log Viewer (`database-manager-1.1.0.zip`)
+# EspoCRM Extension Package: Database Manager & Execution Log Viewer (`database-manager-1.2.0.zip`)
 
 [English](#english) | [Deutsch](#deutsch)
 
@@ -17,7 +17,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 
 1. Log in to EspoCRM as an administrator.
 2. Open **Administration → Extensions** (`#Admin/extensions`).
-3. Upload `database-manager-1.1.0.zip` and click **Install**.
+3. Upload `database-manager-1.2.0.zip` and click **Install**.
 4. Two menu entries will then be available under **Administration → Database & System Management**:
    - **Database Manager** (`#Admin/databaseManager`)
    - **Execution Log** (`#Admin/logViewer`)
@@ -89,7 +89,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 
 1. In EspoCRM als Administrator anmelden.
 2. **Administration → Erweiterungen** (`#Admin/extensions`) öffnen.
-3. Die Datei `database-manager-1.1.0.zip` hochladen und auf **Installieren** klicken.
+3. Die Datei `database-manager-1.2.0.zip` hochladen und auf **Installieren** klicken.
 4. Danach stehen unter **Administration → Datenbank- & System-Verwaltung** zwei Menüpunkte zur Verfügung:
    - **Datenbank-Manager** (`#Admin/databaseManager`)
    - **Ausführungs-Log** (`#Admin/logViewer`)

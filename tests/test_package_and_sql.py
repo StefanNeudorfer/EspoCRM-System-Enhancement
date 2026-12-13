@@ -442,6 +442,29 @@ class TestExtensionPackage(unittest.TestCase):
         self.assertIn("date('Y_m_d')", log_svc_code)
         self.assertIn("date('Y-m-d')", log_svc_code)
 
+    def test_package_is_english_only(self) -> None:
+        de_dir = SRC_DIR / "files" / "custom" / "Espo" / "Modules" / "DatabaseManager" / "Resources" / "i18n" / "de_DE"
+        self.assertFalse(de_dir.exists(), f"German i18n directory must not exist: {de_dir}")
+
+        german_words = re.compile(
+            r"\b(und|oder|nicht|für|über|werden|wird|alle|auch|mit|nach|bei|aus|ein|eine|einer|das|die|der|den|dem|des|"
+            r"ist|sind|zur|zum|vom|von|auf|vor|unter|wenn|falls|bitte|anzeige|tabellen|spalten|indizes|zeilen|fehler|"
+            r"datei|aktualisieren|leeren|suche|abfrage|ausführen|zurück|weiter|schließen|heute|größe|verlauf|kategorie|sonstige)\b|[äöüÄÖÜß]",
+            re.IGNORECASE,
+        )
+
+        for path in SRC_DIR.rglob("*"):
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            # Remove proper company name before checking for German text.
+            cleaned = text.replace("Stefan Th. Neudorfer Software & Consulting GmbH", "")
+            match = german_words.search(cleaned)
+            self.assertIsNone(
+                match,
+                f"Found German text {match.group(0)!r} in {path.relative_to(SRC_DIR)}" if match else None,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

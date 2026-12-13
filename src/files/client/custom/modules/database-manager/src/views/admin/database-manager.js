@@ -98,7 +98,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                     this.renderActiveTab();
                 }
             } catch (e) {
-                this.loadError = 'Fehler beim Laden der Datenbank-Übersicht.';
+                this.loadError = 'Error loading database overview.';
                 if (this.isRendered()) {
                     this.$el.find('[data-role="tab-content"]').html(
                         '<div class="alert alert-danger">' + this.escapeHtml(this.loadError) + '</div>'
@@ -174,13 +174,13 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                 html += '<span class="dbm-pill">Schema: <code>' + this.escapeHtml(conn.schema) + '</code></span>';
             }
 
-            html += '<span class="dbm-pill">Tabellen: <strong>' + (sum.totalTables || 0) + '</strong>' +
-                ' (Entitäten: ' + (sum.entityTables || 0) +
-                ', Relationen: ' + (sum.relationTables || 0) +
+            html += '<span class="dbm-pill">Tables: <strong>' + (sum.totalTables || 0) + '</strong>' +
+                ' (Entities: ' + (sum.entityTables || 0) +
+                ', Relations: ' + (sum.relationTables || 0) +
                 ', Custom: ' + (sum.customSqlTables || 0) + ')</span>';
 
             if (conn.readOnly) {
-                html += '<span class="dbm-pill dbm-pill-readonly"><span class="fas fa-lock"></span> Read-Only-Modus</span>';
+                html += '<span class="dbm-pill dbm-pill-readonly"><span class="fas fa-lock"></span> Read-Only Mode</span>';
             }
 
             this.$el.find('[data-role="connection-meta"]').html(html);
@@ -216,14 +216,14 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             html += '<div class="dbm-toolbar">';
             html += '  <div class="dbm-toolbar-group">';
             html += '    <input type="text" class="form-control input-sm dbm-search-input" ' +
-                'data-role="table-search" placeholder="Suche nach EspoCRM-Name oder Tabellenname..." ' +
+                'data-role="table-search" placeholder="Search by EspoCRM name or table name..." ' +
                 'value="' + this.escapeHtml(this.tableFilterText) + '">';
             html += '  </div>';
             html += '  <div class="dbm-toolbar-group">';
-            html += btn('all', 'Alle');
-            html += btn('Entity', 'EspoCRM-Entitäten');
+            html += btn('all', 'All');
+            html += btn('Entity', 'EspoCRM Entities');
             html += btn('ManyMany', 'Many-to-Many');
-            html += btn('Unmapped', 'Sonstige / Custom');
+            html += btn('Unmapped', 'Other / Custom');
             html += '  </div>';
             html += '</div>';
             html += '<div class="dbm-table-wrap" data-role="tables-list-wrap"></div>';
@@ -274,22 +274,22 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
             let html = '<table class="table table-bordered table-hover dbm-table">';
             html += '<thead><tr>';
-            html += '<th class="dbm-sortable" data-action="sort-tables" data-sort="espoName">EspoCRM-Name' + sortIcon('espoName') + '</th>';
-            html += '<th class="dbm-sortable" data-action="sort-tables" data-sort="espoCategory">Kategorie' + sortIcon('espoCategory') + '</th>';
-            html += '<th class="dbm-sortable" data-action="sort-tables" data-sort="tableName">Tabellenname (DB)' + sortIcon('tableName') + '</th>';
-            html += '<th>Engine / Typ</th>';
-            html += '<th class="dbm-sortable text-right" data-action="sort-tables" data-sort="approxRows">Zeilen (ca.)' + sortIcon('approxRows') + '</th>';
-            html += '<th class="dbm-sortable text-right" data-action="sort-tables" data-sort="totalSize">Größe' + sortIcon('totalSize') + '</th>';
-            html += '<th class="text-right">Aktionen</th>';
+            html += '<th class="dbm-sortable" data-action="sort-tables" data-sort="espoName">EspoCRM Name' + sortIcon('espoName') + '</th>';
+            html += '<th class="dbm-sortable" data-action="sort-tables" data-sort="espoCategory">Category' + sortIcon('espoCategory') + '</th>';
+            html += '<th class="dbm-sortable" data-action="sort-tables" data-sort="tableName">Table Name (DB)' + sortIcon('tableName') + '</th>';
+            html += '<th>Engine / Type</th>';
+            html += '<th class="dbm-sortable text-right" data-action="sort-tables" data-sort="approxRows">Rows (approx.)' + sortIcon('approxRows') + '</th>';
+            html += '<th class="dbm-sortable text-right" data-action="sort-tables" data-sort="totalSize">Size' + sortIcon('totalSize') + '</th>';
+            html += '<th class="text-right">Actions</th>';
             html += '</tr></thead><tbody>';
 
             if (!filtered.length) {
-                html += '<tr><td colspan="7" class="text-center text-muted">Keine Tabellen gefunden.</td></tr>';
+                html += '<tr><td colspan="7" class="text-center text-muted">No tables found.</td></tr>';
             } else {
                 for (const t of filtered) {
-                    let catBadge = '<span class="dbm-badge dbm-badge-unmapped">Sonstige</span>';
+                    let catBadge = '<span class="dbm-badge dbm-badge-unmapped">Other</span>';
                     if (t.espoCategory === 'Entity') {
-                        catBadge = '<span class="dbm-badge dbm-badge-entity">Entität' + (t.isCustom ? ' (Custom)' : '') + '</span>';
+                        catBadge = '<span class="dbm-badge dbm-badge-entity">Entity' + (t.isCustom ? ' (Custom)' : '') + '</span>';
                     } else if (t.espoCategory === 'ManyMany') {
                         catBadge = '<span class="dbm-badge dbm-badge-relation">Many-to-Many</span>';
                     }
@@ -299,7 +299,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                           (t.espoCategory === 'ManyMany' && t.relatedScopes && t.relatedScopes.length
                               ? '<div class="text-muted small">' + this.escapeHtml(t.relatedScopes.join(', ')) + '</div>'
                               : '')
-                        : '<span class="dbm-null">Nicht in EspoCRM</span>';
+                        : '<span class="dbm-null">Not in EspoCRM</span>';
 
                     const rowsDisplay = t.approxRows !== null && t.approxRows !== undefined
                         ? Number(t.approxRows).toLocaleString()
@@ -318,11 +318,11 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                     html += '<td class="text-right dbm-mono">' + this.escapeHtml(this.formatBytes(t.totalSize)) + '</td>';
                     html += '<td class="text-right" style="white-space: nowrap;">';
                     html += '  <button type="button" class="btn btn-default btn-xs" data-action="inspect-columns" data-table="' +
-                        this.escapeHtml(t.tableName) + '">Spalten</button> ';
+                        this.escapeHtml(t.tableName) + '">Columns</button> ';
                     html += '  <button type="button" class="btn btn-default btn-xs" data-action="inspect-indexes" data-table="' +
-                        this.escapeHtml(t.tableName) + '">Indizes</button> ';
+                        this.escapeHtml(t.tableName) + '">Indexes</button> ';
                     html += '  <button type="button" class="btn btn-primary btn-xs" data-action="open-query-table" data-table="' +
-                        this.escapeHtml(t.tableName) + '">Abfragen</button> ';
+                        this.escapeHtml(t.tableName) + '">Query</button> ';
                     html += '  <button type="button" class="btn btn-default btn-xs" data-action="open-sql-table" data-table="' +
                         this.escapeHtml(t.tableName) + '">SQL</button>';
                     html += '</td>';
@@ -349,7 +349,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             html += '<div class="dbm-toolbar">';
             html += '  <div class="dbm-toolbar-group">';
             html += '    <select class="form-control input-sm dbm-select-table" data-role="columns-table-select">';
-            html += '      <option value="">Alle Tabellen (Gesamtübersicht)</option>';
+            html += '      <option value="">All Tables (Global Overview)</option>';
             for (const t of this.tables) {
                 const sel = this.selectedColumnsTable === t.tableName ? ' selected' : '';
                 const label = t.tableName + (t.espoName ? ' — ' + t.espoName : '');
@@ -358,13 +358,13 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             }
             html += '    </select>';
             html += '    <input type="text" class="form-control input-sm dbm-search-input" ' +
-                'data-role="column-search" placeholder="Suche Attribut, Espo-Typ, Column, Column-Type..." ' +
+                'data-role="column-search" placeholder="Search attribute, Espo type, column, column type..." ' +
                 'value="' + this.escapeHtml(this.columnFilterText) + '">';
             html += '  </div>';
             html += '  <div class="dbm-toolbar-group">';
-            html += btn('all', 'Alle');
-            html += btn('mapped', 'Mit EspoCRM-Attribut');
-            html += btn('unmapped', 'Ohne EspoCRM-Attribut');
+            html += btn('all', 'All');
+            html += btn('mapped', 'With EspoCRM Attribute');
+            html += btn('unmapped', 'Without EspoCRM Attribute');
             html += '  </div>';
             html += '</div>';
             html += '<div class="dbm-table-wrap" data-role="columns-list-wrap"></div>';
@@ -400,18 +400,18 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
             let html = '<table class="table table-bordered table-hover dbm-table">';
             html += '<thead><tr>';
-            html += '<th>Tabelle (DB / EspoCRM)</th>';
-            html += '<th>EspoCRM Attribut-Name</th>';
-            html += '<th>EspoCRM Typ</th>';
-            html += '<th>Column-Name (DB)</th>';
-            html += '<th>Column-Type (DB)</th>';
+            html += '<th>Table (DB / EspoCRM)</th>';
+            html += '<th>EspoCRM Attribute Name</th>';
+            html += '<th>EspoCRM Type</th>';
+            html += '<th>Column Name (DB)</th>';
+            html += '<th>Column Type (DB)</th>';
             html += '<th>Nullable</th>';
             html += '<th>Default</th>';
             html += '<th>Key / Extra</th>';
             html += '</tr></thead><tbody>';
 
             if (!filtered.length) {
-                html += '<tr><td colspan="8" class="text-center text-muted">Keine Spalten gefunden.</td></tr>';
+                html += '<tr><td colspan="8" class="text-center text-muted">No columns found.</td></tr>';
             } else {
                 const limitDisplay = 1500;
                 const slice = filtered.slice(0, limitDisplay);
@@ -460,8 +460,8 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
                 if (filtered.length > limitDisplay) {
                     html += '<tr><td colspan="8" class="text-center text-warning">' +
-                        'Es werden die ersten ' + limitDisplay + ' von ' + filtered.length +
-                        ' Spalten angezeigt. Bitte wählen Sie eine Tabelle oder nutzen Sie die Suche.</td></tr>';
+                        'Showing the first ' + limitDisplay + ' of ' + filtered.length +
+                        ' columns. Please select a table or use the search filter.</td></tr>';
                 }
             }
 
@@ -484,7 +484,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             html += '<div class="dbm-toolbar">';
             html += '  <div class="dbm-toolbar-group">';
             html += '    <select class="form-control input-sm dbm-select-table" data-role="indexes-table-select">';
-            html += '      <option value="">Alle Tabellen (Gesamtübersicht)</option>';
+            html += '      <option value="">All Tables (Global Overview)</option>';
             for (const t of this.tables) {
                 const sel = this.selectedIndexesTable === t.tableName ? ' selected' : '';
                 const label = t.tableName + (t.espoName ? ' — ' + t.espoName : '');
@@ -493,11 +493,11 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             }
             html += '    </select>';
             html += '    <input type="text" class="form-control input-sm dbm-search-input" ' +
-                'data-role="index-search" placeholder="Suche Index-Name, Tabelle, Spalte..." ' +
+                'data-role="index-search" placeholder="Search index name, table, column..." ' +
                 'value="' + this.escapeHtml(this.indexFilterText) + '">';
             html += '  </div>';
             html += '  <div class="dbm-toolbar-group">';
-            html += btn('all', 'Alle');
+            html += btn('all', 'All');
             html += btn('PRIMARY', 'PRIMARY');
             html += btn('UNIQUE', 'UNIQUE');
             html += btn('INDEX', 'INDEX');
@@ -538,17 +538,17 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
             let html = '<table class="table table-bordered table-hover dbm-table">';
             html += '<thead><tr>';
-            html += '<th>Tabelle (DB / EspoCRM)</th>';
-            html += '<th>Index-Name</th>';
-            html += '<th>Typ</th>';
-            html += '<th>Spalten (DB)</th>';
-            html += '<th>EspoCRM-Attribute</th>';
-            html += '<th>EspoCRM-Schema</th>';
-            html += '<th class="text-right">Kardinalität</th>';
+            html += '<th>Table (DB / EspoCRM)</th>';
+            html += '<th>Index Name</th>';
+            html += '<th>Type</th>';
+            html += '<th>Columns (DB)</th>';
+            html += '<th>EspoCRM Attributes</th>';
+            html += '<th>EspoCRM Schema</th>';
+            html += '<th class="text-right">Cardinality</th>';
             html += '</tr></thead><tbody>';
 
             if (!filtered.length) {
-                html += '<tr><td colspan="7" class="text-center text-muted">Keine Indizes gefunden.</td></tr>';
+                html += '<tr><td colspan="7" class="text-center text-muted">No indexes found.</td></tr>';
             } else {
                 for (const idx of filtered) {
                     let typeBadge = '<span class="dbm-badge dbm-badge-index">INDEX</span>';
@@ -563,10 +563,10 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                         .join(', ');
 
                     const espoDefHtml = idx.espoDefined
-                        ? '<span class="dbm-badge dbm-badge-entity">Definiert</span>' +
+                        ? '<span class="dbm-badge dbm-badge-entity">Defined</span>' +
                           (idx.espoIndexName ? ' <span class="text-muted small dbm-mono">' + this.escapeHtml(idx.espoIndexName) + '</span>' : '')
                         : (idx.isPrimary
-                            ? '<span class="text-muted small">Primärschlüssel</span>'
+                            ? '<span class="text-muted small">Primary key</span>'
                             : '<span class="text-muted small">DB / Relation</span>');
 
                     const cardHtml = idx.cardinality !== null && idx.cardinality !== undefined
@@ -637,7 +637,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             let html = '<div class="panel panel-default"><div class="panel-body">';
             html += '<div class="dbm-toolbar">';
             html += '  <div class="dbm-toolbar-group">';
-            html += '    <label style="margin:0;">Tabelle:</label>';
+            html += '    <label style="margin:0;">Table:</label>';
             html += '    <select class="form-control input-sm dbm-select-table" data-role="query-table-select">';
             for (const t of this.tables) {
                 const sel = st.tableName === t.tableName ? ' selected' : '';
@@ -649,15 +649,15 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             if (tableObj) {
                 html += '<span class="dbm-pill">EspoCRM: <strong>' +
                     this.escapeHtml(tableObj.espoName || 'Unmapped') + '</strong></span>';
-                html += '<span class="dbm-pill">Zeilen (ca.): <strong>' +
+                html += '<span class="dbm-pill">Rows (approx.): <strong>' +
                     (tableObj.approxRows !== null ? Number(tableObj.approxRows).toLocaleString() : 'n/a') + '</strong></span>';
             }
             html += '  </div>';
             html += '  <div class="dbm-toolbar-group">';
             html += '    <button type="button" class="btn btn-default btn-sm" data-action="query-add-filter">' +
-                '<span class="fas fa-plus"></span> Filter hinzufügen</button>';
+                '<span class="fas fa-plus"></span> Add Filter</button>';
             html += '    <button type="button" class="btn btn-primary btn-sm" data-action="run-query">' +
-                '<span class="fas fa-play"></span> Abfrage ausführen</button>';
+                '<span class="fas fa-play"></span> Run Query</button>';
             html += '  </div>';
             html += '</div>';
 
@@ -667,9 +667,9 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             // Sort + Limit controls
             html += '<div class="dbm-toolbar" style="margin-top:8px;">';
             html += '  <div class="dbm-toolbar-group">';
-            html += '    <label style="margin:0;">Sortierung:</label>';
+            html += '    <label style="margin:0;">Order by:</label>';
             html += '    <select class="form-control input-sm" data-role="query-order-by" style="width:200px;">';
-            html += '      <option value="">(Keine)</option>';
+            html += '      <option value="">(None)</option>';
             for (const c of st.availableColumns) {
                 const sel = st.orderBy === c.columnName ? ' selected' : '';
                 const label = c.columnName + (c.espoAttributeName ? ' (' + c.espoAttributeName + ')' : '');
@@ -722,7 +722,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                 html += '  </select>';
                 if (needsValue) {
                     html += '  <input type="text" class="form-control input-sm" data-action="query-filter-val" data-idx="' + idx + '" ' +
-                        'style="min-width:220px;flex:1;" placeholder="Wert (z.B. %Test% für LIKE, a,b für IN)" ' +
+                        'style="min-width:220px;flex:1;" placeholder="Value (e.g. %Test% for LIKE, a,b for IN)" ' +
                         'value="' + this.escapeHtml(f.value || '') + '">';
                 }
                 html += '  <button type="button" class="btn btn-default btn-sm" data-action="query-remove-filter" data-idx="' + idx + '">' +
@@ -738,7 +738,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             const res = this.queryState.result;
 
             if (!res) {
-                wrap.html('<div class="text-muted">Klicken Sie auf <strong>Abfrage ausführen</strong>, um Datensätze dieser Tabelle anzuzeigen.</div>');
+                wrap.html('<div class="text-muted">Click <strong>Run Query</strong> to view records from this table.</div>');
                 return;
             }
 
@@ -747,10 +747,10 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             if (res.generatedSql) {
                 html += '<div style="margin-bottom:10px;">';
                 html += '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">';
-                html += '    <span class="text-muted small">Generiertes SQL (' + this.escapeHtml(String(res.durationMs)) + ' ms, gesamt: ' +
-                    Number(res.totalRows).toLocaleString() + ' Zeilen):</span>';
+                html += '    <span class="text-muted small">Generated SQL (' + this.escapeHtml(String(res.durationMs)) + ' ms, total: ' +
+                    Number(res.totalRows).toLocaleString() + ' rows):</span>';
                 html += '    <div>';
-                html += '      <button type="button" class="btn btn-default btn-xs" data-action="open-generated-sql">Im SQL-Editor öffnen</button> ';
+                html += '      <button type="button" class="btn btn-default btn-xs" data-action="open-generated-sql">Open in SQL Editor</button> ';
                 html += '      <button type="button" class="btn btn-default btn-xs" data-action="export-query-csv">CSV Export</button>';
                 html += '    </div>';
                 html += '  </div>';
@@ -775,7 +775,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             html += '</tr></thead><tbody>';
 
             if (!rows.length) {
-                html += '<tr><td colspan="' + Math.max(1, cols.length) + '" class="text-center text-muted">Keine Datensätze gefunden.</td></tr>';
+                html += '<tr><td colspan="' + Math.max(1, cols.length) + '" class="text-center text-muted">No records found.</td></tr>';
             } else {
                 rows.forEach((row, rIdx) => {
                     html += '<tr>';
@@ -795,13 +795,13 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             const hasNext = res.offset + res.limit < res.totalRows;
 
             html += '<div class="dbm-pagination">';
-            html += '  <span class="text-muted small">Zeige ' + start + ' bis ' + end + ' von ' +
-                Number(res.totalRows).toLocaleString() + ' Zeilen</span>';
+            html += '  <span class="text-muted small">Showing ' + start + ' to ' + end + ' of ' +
+                Number(res.totalRows).toLocaleString() + ' rows</span>';
             html += '  <div>';
             html += '    <button type="button" class="btn btn-default btn-sm" data-action="query-prev-page"' +
-                (hasPrev ? '' : ' disabled') + '>&laquo; Zurück</button> ';
+                (hasPrev ? '' : ' disabled') + '>&laquo; Previous</button> ';
             html += '    <button type="button" class="btn btn-default btn-sm" data-action="query-next-page"' +
-                (hasNext ? '' : ' disabled') + '>Weiter &raquo;</button>';
+                (hasNext ? '' : ' disabled') + '>Next &raquo;</button>';
             html += '  </div>';
             html += '</div>';
 
@@ -819,24 +819,24 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             let html = '<div class="panel panel-default"><div class="panel-body">';
 
             if (readOnly) {
-                html += '<div class="alert alert-warning">Der Datenbank-Manager befindet sich im <strong>Read-Only-Modus</strong> (<code>databaseManagerReadOnly = true</code>). SQL-Ausführung ist deaktiviert.</div>';
+                html += '<div class="alert alert-warning">Database Manager is running in <strong>Read-Only Mode</strong> (<code>databaseManagerReadOnly = true</code>). SQL execution is disabled.</div>';
             }
 
             html += '<div class="dbm-toolbar">';
             html += '  <div class="dbm-toolbar-group">';
             html += '    <select class="form-control input-sm" data-role="sql-template-select" style="width:260px;">';
-            html += '      <option value="">SQL-Vorlage einfügen...</option>';
+            html += '      <option value="">Insert SQL template...</option>';
             templates.forEach((tpl, idx) => {
                 html += '<option value="' + idx + '">' + this.escapeHtml(tpl.label) + '</option>';
             });
             html += '    </select>';
             html += '    <label class="small" style="margin:0 4px;font-weight:normal;">';
-            html += '      <input type="checkbox" data-role="sql-tx-checkbox"' + (st.useTransaction ? ' checked' : '') + '> Transaktion';
+            html += '      <input type="checkbox" data-role="sql-tx-checkbox"' + (st.useTransaction ? ' checked' : '') + '> Transaction';
             html += '    </label>';
             html += '    <label class="small" style="margin:0 4px;font-weight:normal;">';
-            html += '      <input type="checkbox" data-role="sql-confirm-checkbox"' + (st.confirmDestructive ? ' checked' : '') + '> Warnung vor DDL/Löschen';
+            html += '      <input type="checkbox" data-role="sql-confirm-checkbox"' + (st.confirmDestructive ? ' checked' : '') + '> Warn on DDL/Delete';
             html += '    </label>';
-            html += '    <label class="small" style="margin:0 4px;font-weight:normal;">Max. Zeilen:</label>';
+            html += '    <label class="small" style="margin:0 4px;font-weight:normal;">Max rows:</label>';
             html += '    <select class="form-control input-sm" data-role="sql-max-rows" style="width:90px;">';
             for (const m of [100, 500, 1000, 5000]) {
                 html += '<option value="' + m + '"' + (Number(st.maxRows) === m ? ' selected' : '') + '>' + m + '</option>';
@@ -844,21 +844,21 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             html += '    </select>';
             html += '  </div>';
             html += '  <div class="dbm-toolbar-group">';
-            html += '    <button type="button" class="btn btn-default btn-sm" data-action="sql-clear">Leeren</button>';
+            html += '    <button type="button" class="btn btn-default btn-sm" data-action="sql-clear">Clear</button>';
             html += '    <button type="button" class="btn btn-primary btn-sm" data-action="execute-sql"' +
-                (readOnly ? ' disabled' : '') + '><span class="fas fa-play"></span> Ausführen (Ctrl+Enter)</button>';
+                (readOnly ? ' disabled' : '') + '><span class="fas fa-play"></span> Execute (Ctrl+Enter)</button>';
             html += '  </div>';
             html += '</div>';
 
             html += '<textarea class="form-control dbm-sql-textarea" data-role="sql-editor" ' +
-                'placeholder="SQL-Befehle eingeben (SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP ...). Mehrere Befehle mit ; trennen.">' +
+                'placeholder="Enter SQL statements (SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP ...). Separate multiple statements with ;">' +
                 this.escapeHtml(st.sql) + '</textarea>';
 
             html += '<div data-role="sql-results-wrap"></div>';
 
             if (st.history && st.history.length) {
                 html += '<div class="panel panel-default" style="margin-top:16px;">';
-                html += '  <div class="panel-heading"><strong>Verlauf (Session)</strong></div>';
+                html += '  <div class="panel-heading"><strong>History (Session)</strong></div>';
                 html += '  <div class="dbm-history-list">';
                 st.history.forEach((item, idx) => {
                     html += '<div class="dbm-history-item" data-action="load-history" data-idx="' + idx + '">';
@@ -889,13 +889,13 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
             if (!res.success) {
                 html += '<div class="alert alert-danger" style="margin-top:14px;">';
-                html += '  <strong>SQL-Fehler bei Statement #' + (res.failedStatementIndex || 1) + ':</strong> ' +
-                    this.escapeHtml(res.errorMessage || 'Unbekannter Fehler');
+                html += '  <strong>SQL error at statement #' + (res.failedStatementIndex || 1) + ':</strong> ' +
+                    this.escapeHtml(res.errorMessage || 'Unknown error');
                 if (res.sqlState) {
                     html += ' <span class="dbm-mono">[SQLSTATE ' + this.escapeHtml(res.sqlState) + ']</span>';
                 }
                 if (res.rolledBack) {
-                    html += '<div class="small" style="margin-top:4px;">Transaktion wurde zurückgerollt (ROLLBACK).</div>';
+                    html += '<div class="small" style="margin-top:4px;">Transaction was rolled back (ROLLBACK).</div>';
                 }
                 if (res.failedStatement) {
                     html += '<pre class="dbm-sql-preview" style="margin-top:8px;">' +
@@ -904,8 +904,8 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                 html += '</div>';
             } else {
                 html += '<div class="alert alert-success" style="margin-top:14px;margin-bottom:8px;padding:8px 12px;">';
-                html += '  <strong>Erfolgreich:</strong> ' + res.executedStatements + ' Statement(s) in ' +
-                    res.totalDurationMs + ' ms ausgeführt.';
+                html += '  <strong>Success:</strong> ' + res.executedStatements + ' statement(s) executed in ' +
+                    res.totalDurationMs + ' ms.';
                 html += '</div>';
             }
 
@@ -929,12 +929,12 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                 html += '    </div>';
                 html += '    <div>';
                 if (stmtRes.hasResultSet) {
-                    html += '      <span class="text-muted small" style="margin-right:8px;">' + stmtRes.rowCount + ' Zeile(n)' +
-                        (stmtRes.truncated ? ' (gekürzt auf Limit)' : '') + '</span>';
+                    html += '      <span class="text-muted small" style="margin-right:8px;">' + stmtRes.rowCount + ' row(s)' +
+                        (stmtRes.truncated ? ' (truncated to limit)' : '') + '</span>';
                     html += '      <button type="button" class="btn btn-default btn-xs" data-action="export-sql-csv" data-sidx="' + sIdx + '">CSV</button> ';
                     html += '      <button type="button" class="btn btn-default btn-xs" data-action="export-sql-json" data-sidx="' + sIdx + '">JSON</button>';
                 } else {
-                    html += '      <span class="text-muted small">Betroffene Zeilen: <strong>' +
+                    html += '      <span class="text-muted small">Affected rows: <strong>' +
                         (stmtRes.affectedRows !== null ? stmtRes.affectedRows : 0) + '</strong></span>';
                 }
                 html += '    </div>';
@@ -955,7 +955,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                     html += '</tr></thead><tbody>';
 
                     if (!rows.length) {
-                        html += '<tr><td colspan="' + Math.max(1, cols.length) + '" class="text-center text-muted">Leere Ergebnismenge (0 Zeilen).</td></tr>';
+                        html += '<tr><td colspan="' + Math.max(1, cols.length) + '" class="text-center text-muted">Empty result set (0 rows).</td></tr>';
                     } else {
                         rows.forEach((row, rIdx) => {
                             html += '<tr>';
@@ -980,13 +980,13 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             this.sqlState.sql = sql;
 
             if (!sql) {
-                Espo.Ui.warning('Bitte geben Sie ein SQL-Statement ein.');
+                Espo.Ui.warning('Please enter an SQL statement.');
                 return;
             }
 
             if (this.sqlState.confirmDestructive && this.isPotentiallyDestructiveSql(sql)) {
                 const confirmed = await this.confirmAction(
-                    'Das SQL enthält potenziell destruktive DDL/DML-Anweisungen (DROP, TRUNCATE, ALTER oder DELETE/UPDATE ohne WHERE). Wirklich ausführen?'
+                    'The SQL contains potentially destructive DDL/DML statements (DROP, TRUNCATE, ALTER, or DELETE/UPDATE without WHERE). Execute anyway?'
                 );
                 if (!confirmed) {
                     return;
@@ -1013,7 +1013,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
                 this.renderSqlTab();
             } catch (e) {
-                Espo.Ui.error('Fehler bei der SQL-Ausführung.');
+                Espo.Ui.error('Error executing SQL.');
             } finally {
                 Espo.Ui.notify(false);
             }
@@ -1033,8 +1033,8 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             return new Promise(resolve => {
                 if (typeof Espo !== 'undefined' && Espo.Ui && typeof Espo.Ui.confirm === 'function') {
                     Espo.Ui.confirm(message, {
-                        confirmText: 'Ausführen',
-                        cancelText: 'Abbrechen',
+                        confirmText: 'Execute',
+                        cancelText: 'Cancel',
                         confirmStyle: 'danger',
                         cancelCallback: () => resolve(false),
                     }, () => resolve(true));
@@ -1053,19 +1053,19 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
             return [
                 {
-                    label: 'SELECT (Abfrage)',
+                    label: 'SELECT (Query)',
                     sql: 'SELECT * FROM ' + qTable + ' LIMIT 50;',
                 },
                 {
-                    label: 'INSERT (Datensatz einfügen)',
-                    sql: 'INSERT INTO ' + qTable + ' (' + idCol + ', ' + nameCol + ')\nVALUES (\'custom_id_1\', \'Beispiel\');',
+                    label: 'INSERT (Insert row)',
+                    sql: 'INSERT INTO ' + qTable + ' (' + idCol + ', ' + nameCol + ')\nVALUES (\'custom_id_1\', \'Example\');',
                 },
                 {
-                    label: 'UPDATE (Datensätze ändern)',
-                    sql: 'UPDATE ' + qTable + '\nSET ' + nameCol + ' = \'Neuer Wert\'\nWHERE ' + idCol + ' = \'custom_id_1\';',
+                    label: 'UPDATE (Update rows)',
+                    sql: 'UPDATE ' + qTable + '\nSET ' + nameCol + ' = \'New Value\'\nWHERE ' + idCol + ' = \'custom_id_1\';',
                 },
                 {
-                    label: 'DELETE (Datensätze löschen)',
+                    label: 'DELETE (Delete rows)',
                     sql: 'DELETE FROM ' + qTable + '\nWHERE ' + idCol + ' = \'custom_id_1\';',
                 },
                 {
@@ -1089,7 +1089,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                     sql: 'DROP TABLE IF EXISTS ' + this.quoteIdent('custom_example') + ';',
                 },
                 {
-                    label: 'EXPLAIN (Ausführungsplan)',
+                    label: 'EXPLAIN (Execution plan)',
                     sql: 'EXPLAIN SELECT * FROM ' + qTable + ' LIMIT 50;',
                 },
             ];
@@ -1114,7 +1114,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
             if (str.length > 90) {
                 return '<td><div class="dbm-cell-truncate" data-action="inspect-cell" ' +
                     'data-source="' + source + '" data-sidx="' + stmtIdx + '" data-ridx="' + rowIdx + '" ' +
-                    'data-col="' + this.escapeHtml(colName) + '" title="Klicken für vollständigen Inhalt">' +
+                    'data-col="' + this.escapeHtml(colName) + '" title="Click to view full content">' +
                     this.escapeHtml(str.slice(0, 90)) + '&hellip;</div></td>';
             }
             return '<td class="dbm-mono">' + this.escapeHtml(str) + '</td>';
@@ -1127,10 +1127,10 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
 
             if (typeof Espo !== 'undefined' && Espo.Ui && Espo.Ui.Dialog) {
                 const dialog = new Espo.Ui.Dialog({
-                    headerText: 'Spalte: ' + colName,
+                    headerText: 'Column: ' + colName,
                     body: '<pre class="dbm-modal-pre">' + this.escapeHtml(text) + '</pre>',
                     backdrop: true,
-                    buttonList: [{name: 'close', label: 'Schließen'}],
+                    buttonList: [{name: 'close', label: 'Close'}],
                 });
                 dialog.show();
                 return;
@@ -1238,7 +1238,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                             this._indexesDirty = false;
                         }
                         this.renderActiveTab();
-                        Espo.Ui.success('Aktualisiert');
+                        Espo.Ui.success('Refreshed');
                     } finally {
                         Espo.Ui.notify(false);
                     }
@@ -1247,7 +1247,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                     Espo.Ui.notifyWait();
                     try {
                         await Espo.Ajax.postRequest('DatabaseManager/rebuild', {mode: 'clearCache'});
-                        Espo.Ui.success('Cache geleert');
+                        Espo.Ui.success('Cache cleared');
                     } finally {
                         Espo.Ui.notify(false);
                     }
@@ -1258,7 +1258,7 @@ define('database-manager:views/admin/database-manager', ['view'], function (View
                         await Espo.Ajax.postRequest('DatabaseManager/rebuild', {mode: 'rebuild'});
                         this.$el.find('[data-role="ddl-banner"]').addClass('hidden');
                         await this.loadOverview(false);
-                        Espo.Ui.success('Rebuild abgeschlossen');
+                        Espo.Ui.success('Rebuild completed');
                     } finally {
                         Espo.Ui.notify(false);
                     }

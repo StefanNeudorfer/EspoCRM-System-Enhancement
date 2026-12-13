@@ -1,6 +1,6 @@
 {
     "name": "Database Manager",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "type": "extension",
     "acceptableVersions": [
         ">=8.0.0"
@@ -8,8 +8,8 @@
     "php": [
         ">=8.1.0"
     ],
-    "releaseDate": "2026-11-25",
+    "releaseDate": "2026-12-13",
     "author": "Stefan Th. Neudorfer Software & Consulting GmbH",
-    "description": "Datenbank-Verwaltung und Ausführungs-Log-Viewer im Administrator-Bereich: Tabellen, Spalten, Indizes, Tabellen-Abfragen, SQL-Konsole (SELECT, DML & DDL) für MySQL, MariaDB und PostgreSQL sowie Live-Anzeige der Ausführungs-Logs (data/logs). Entwickelt von Stefan Th. Neudorfer Software & Consulting GmbH (https://www.neudorfer.de).",
+    "description": "Database management and execution log viewer in the Administration panel: inspect tables, columns, indexes, query tables, run SQL (SELECT, DML & DDL) on MySQL, MariaDB and PostgreSQL, and view live execution logs (data/logs). Developed by Stefan Th. Neudorfer Software & Consulting GmbH (https://www.neudorfer.de).",
     "skipBackup": true
 }
