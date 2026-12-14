@@ -8,6 +8,18 @@
 
 Complete EspoCRM extension package installable through the Administration panel for managing EspoCRM databases on **MySQL**, **MariaDB**, and **PostgreSQL**, and inspecting current execution and error logs.
 
+### From Project Practice to Productive Operations
+
+In numerous EspoCRM customer projects, one pattern stands out: during rollout, customization, and ongoing administration, direct access to the database and system log is essential for understanding dependencies quickly, verifying data, and narrowing down issues efficiently.
+
+### Bridging EspoCRM and the Database
+
+This is exactly where the extension comes in. It creates a clear connection between familiar entity and field names in EspoCRM and the underlying database objects. Administrators and implementers can locate the right tables, columns, and relationships faster—without time-consuming guesswork during complex adjustments or migrations.
+
+### Controlled Access with Security Guardrails
+
+Because database access in production environments is sensitive, the extension allows targeted restrictions on database access. Administrators get the tools they need for their work while access remains cleanly bounded and adaptable to each customer environment's security requirements.
+
 ### Provider / Vendor
 
 **Stefan Th. Neudorfer Software & Consulting GmbH**  
@@ -79,6 +91,18 @@ python3 -m unittest discover -s tests -v
 ## Deutsch
 
 Komplettes, über den EspoCRM-Administratorbereich installierbares Extension-Package zur Verwaltung von EspoCRM-Datenbanken unter **MySQL**, **MariaDB** und **PostgreSQL** sowie zur Anzeige der aktuellen Ausführungs- und Fehler-Logs.
+
+### Aus der Praxis für den produktiven Alltag
+
+In zahlreichen EspoCRM-Kundenprojekten zeigt sich immer wieder: Bei Einführung, Customizing und laufender Administration sind ein direkter Blick in die Datenbank und in das System-Log entscheidend, um Zusammenhänge schnell zu verstehen, Daten zu prüfen und Fehler gezielt einzugrenzen.
+
+### Brücke zwischen EspoCRM und Datenbank
+
+Genau an dieser Schnittstelle setzt die Extension an. Sie schafft eine klare Verbindung zwischen den gewohnten Entitäts- und Feldnamen aus EspoCRM und den zugrunde liegenden Objekten in der Datenbank. So finden Administratoren und Implementierer schneller die richtigen Tabellen, Spalten und Zusammenhänge – ohne langwieriges Rätselraten bei komplexen Anpassungen oder Migrationen.
+
+### Kontrollierter Zugriff mit Sicherheitsleitplanken
+
+Da Datenbankzugriffe im Produktivbetrieb sensibel sind, ermöglicht die Extension gezielte Einschränkungen des Datenbankzugriffs. Administratoren erhalten genau die Werkzeuge, die sie für ihre Aufgaben benötigen, während Zugriffe sauber begrenzt und an die jeweiligen Sicherheitsanforderungen im Kundenumfeld angepasst werden können.
 
 ### Anbieter / Hersteller
 
