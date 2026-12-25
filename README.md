@@ -93,6 +93,12 @@ python3 build_package.py
 python3 -m unittest discover -s tests -v
 ```
 
+### License
+
+Copyright (C) 2026 Stefan Th. Neudorfer Software & Consulting GmbH
+
+Licensed under the **GNU Affero General Public License, version 3** (`AGPL-3.0-only`). See [LICENSE](LICENSE) for the full text.
+
 ---
 
 ## Deutsch
@@ -183,3 +189,9 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 python3 build_package.py
 python3 -m unittest discover -s tests -v
 ```
+
+### Lizenz
+
+Copyright (C) 2026 Stefan Th. Neudorfer Software & Consulting GmbH
+
+Lizenziert unter der **GNU Affero General Public License, Version 3** (`AGPL-3.0-only`). Der vollständige Text steht in der Datei [LICENSE](LICENSE).
