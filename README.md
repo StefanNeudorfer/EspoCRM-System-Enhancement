@@ -38,6 +38,9 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
    - **Database Manager** (`#Admin/databaseManager`)
    - **Execution Log** (`#Admin/logViewer`)
 
+> [!IMPORTANT]
+> **Switching from version 1.1.0 or 1.2.0:** EspoCRM refuses to install a lower version number. Uninstall the previous extension under **Administration → Extensions** first, then install `0.6`.
+
 ### Features
 
 1. **Tables Overview**
@@ -122,9 +125,12 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 1. In EspoCRM als Administrator anmelden.
 2. **Administration → Erweiterungen** (`#Admin/extensions`) öffnen.
 3. Die Datei `database-manager-0.6.zip` hochladen und auf **Installieren** klicken.
-4. Danach stehen unter **Administration → Datenbank- & System-Verwaltung** zwei Menüpunkte zur Verfügung:
-   - **Datenbank-Manager** (`#Admin/databaseManager`)
-   - **Ausführungs-Log** (`#Admin/logViewer`)
+4. Danach stehen unter **Administration → Database & System Management** zwei Menüpunkte zur Verfügung (die Oberfläche der Extension ist englisch):
+   - **Database Manager** (`#Admin/databaseManager`)
+   - **Execution Log** (`#Admin/logViewer`)
+
+> [!IMPORTANT]
+> **Umstieg von Version 1.1.0 oder 1.2.0:** EspoCRM lehnt die Installation einer niedrigeren Versionsnummer ab. Deinstallieren Sie die ältere Extension daher zuerst unter **Administration → Erweiterungen** und installieren Sie anschließend `0.6`.
 
 ### Funktionsumfang
 
@@ -156,10 +162,10 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
    - Unterstützt Multi-Statement-Skripte (dialektgenau für MySQL/MariaDB inkl. Backticks und PostgreSQL inkl. `$$...$$` Dollar-Quoting).
    - Optionale Transaktions-Klammerung, Sicherheitsabfrage vor destruktiven DML/DDL-Befehlen, Ergebnis-Export (CSV/JSON), Ausführungsdauer in Millisekunden und automatischer Hinweis auf EspoCRM Rebuild nach DDL-Änderungen.
 
-6. **Ausführungs-Log (`#Admin/logViewer`)**
+6. **Ausführungs-Log (Execution Log, `#Admin/logViewer`)**
    - Öffnet automatisch die aktuelle Tages-Logdatei unter `data/logs` (unterstützt `espo-YYYY-MM-DD.log` und `espo-YYYY_MM_DD.log` sowie alle weiteren `.log`-Dateien im Verzeichnis).
    - Liest speicherschonend **von den letzten Zeilen aus** (`100` bis `2.500` Zeilen) und zeigt standardmäßig die **neuesten Einträge oben** (inkl. zugehöriger Stacktraces).
-   - Manuelle Aktualisierung über **Aktualisieren** sowie optionales Auto-Refresh (`Alle 5 / 10 / 30 Sek.`), Level-Filter (`CRITICAL/ERROR`, `WARNING`, `INFO`, `DEBUG`), Volltextsuche und Tail-Download.
+   - Manuelle Aktualisierung über **Refresh** sowie optionales Auto-Refresh (`Every 5 / 10 / 30 sec`), Level-Filter (`CRITICAL/ERROR`, `WARNING`, `INFO`, `DEBUG`), Volltextsuche und Tail-Download.
 
 ### Kompatibilität & Sicherheit
 
