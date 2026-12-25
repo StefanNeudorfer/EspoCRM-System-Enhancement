@@ -1,4 +1,4 @@
-# EspoCRM Extension Package: Database Manager & Execution Log Viewer (`database-manager-1.2.0.zip`)
+# EspoCRM Extension Package: Database Manager & Execution Log Viewer (`database-manager-0.6.zip`)
 
 [English](#english) | [Deutsch](#deutsch)
 
@@ -7,6 +7,10 @@
 ## English
 
 Complete EspoCRM extension package installable through the Administration panel for managing EspoCRM databases on **MySQL**, **MariaDB**, and **PostgreSQL**, and inspecting current execution and error logs.
+
+> [!WARNING]
+> **Testing Status & Liability Disclaimer**  
+> Version `0.6` of this extension is currently still in the **testing phase**. Despite extensive testing, **Stefan Th. Neudorfer Software & Consulting GmbH** assumes **no liability or warranty** for any direct or indirect damages, data loss, or operational disruptions resulting from the installation or use of this software—particularly when executing SQL (DML/DDL) statements. Please test thoroughly in a staging/non-production environment and create a full database and file backup before installing or making changes in production.
 
 ### From Project Practice to Productive Operations
 
@@ -29,7 +33,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 
 1. Log in to EspoCRM as an administrator.
 2. Open **Administration → Extensions** (`#Admin/extensions`).
-3. Upload `database-manager-1.2.0.zip` and click **Install**.
+3. Upload `database-manager-0.6.zip` and click **Install**.
 4. Two menu entries will then be available under **Administration → Database & System Management**:
    - **Database Manager** (`#Admin/databaseManager`)
    - **Execution Log** (`#Admin/logViewer`)
@@ -92,6 +96,10 @@ python3 -m unittest discover -s tests -v
 
 Komplettes, über den EspoCRM-Administratorbereich installierbares Extension-Package zur Verwaltung von EspoCRM-Datenbanken unter **MySQL**, **MariaDB** und **PostgreSQL** sowie zur Anzeige der aktuellen Ausführungs- und Fehler-Logs.
 
+> [!WARNING]
+> **Teststatus & Haftungsausschluss**  
+> Version `0.6` dieser Extension befindet sich derzeit noch **im Test**. Trotz umfangreicher Tests übernimmt die **Stefan Th. Neudorfer Software & Consulting GmbH** **keinerlei Haftung oder Gewährleistung** für etwaige direkte oder indirekte Schäden, Datenverluste oder Betriebsunterbrechungen durch die Installation oder Nutzung dieser Software – insbesondere beim Ausführen von SQL-Befehlen (DML/DDL). Bitte testen Sie das Paket vorab in einer Testumgebung und erstellen Sie vor dem Einsatz sowie vor Änderungen im Produktivsystem eine vollständige Datenbank- und Dateisicherung.
+
 ### Aus der Praxis für den produktiven Alltag
 
 In zahlreichen EspoCRM-Kundenprojekten zeigt sich immer wieder: Bei Einführung, Customizing und laufender Administration sind ein direkter Blick in die Datenbank und in das System-Log entscheidend, um Zusammenhänge schnell zu verstehen, Daten zu prüfen und Fehler gezielt einzugrenzen.
@@ -113,7 +121,7 @@ Web: [https://www.neudorfer.de](https://www.neudorfer.de)
 
 1. In EspoCRM als Administrator anmelden.
 2. **Administration → Erweiterungen** (`#Admin/extensions`) öffnen.
-3. Die Datei `database-manager-1.2.0.zip` hochladen und auf **Installieren** klicken.
+3. Die Datei `database-manager-0.6.zip` hochladen und auf **Installieren** klicken.
 4. Danach stehen unter **Administration → Datenbank- & System-Verwaltung** zwei Menüpunkte zur Verfügung:
    - **Datenbank-Manager** (`#Admin/databaseManager`)
    - **Ausführungs-Log** (`#Admin/logViewer`)

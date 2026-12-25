@@ -35,7 +35,7 @@
     </div>
 
     <div class="dbm-brand-footer">
-        <span><strong>Database Manager &amp; Log Viewer</strong> v1.2.0</span>
+        <span><strong>Database Manager &amp; Log Viewer</strong> v0.6</span>
         <span class="dbm-brand-sep">&bull;</span>
         <span>&copy; Stefan Th. Neudorfer Software &amp; Consulting GmbH</span>
         <span class="dbm-brand-sep">&bull;</span>

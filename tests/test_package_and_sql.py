@@ -244,7 +244,8 @@ class TestExtensionPackage(unittest.TestCase):
         self.assertEqual(manifest["type"], "extension")
         self.assertEqual(manifest["author"], "Stefan Th. Neudorfer Software & Consulting GmbH")
         self.assertIn("https://www.neudorfer.de", manifest["description"])
-        self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
+        self.assertRegex(manifest["version"], r"^\d+\.\d+(?:\.\d+)?$")
+        self.assertEqual(manifest["version"], "0.6")
         self.assertIn(">=8.0.0", manifest["acceptableVersions"])
         self.assertIn(">=8.1.0", manifest["php"])
 
@@ -326,6 +327,11 @@ class TestExtensionPackage(unittest.TestCase):
             tpl_code = (tpl_dir / tpl_name).read_text(encoding="utf-8")
             self.assertIn("Stefan Th. Neudorfer Software &amp; Consulting GmbH", tpl_code)
             self.assertIn("https://www.neudorfer.de", tpl_code)
+            self.assertIn(f"v{MANIFEST_VERSION}", tpl_code)
+
+        readme_text = (PROJECT_DIR / "README.md").read_text(encoding="utf-8")
+        self.assertIn("no liability or warranty", readme_text)
+        self.assertIn("keinerlei Haftung oder Gewährleistung", readme_text)
 
     def test_php_compatibility_no_typed_constants_and_balanced_syntax(self) -> None:
         php_files = list(SRC_DIR.rglob("*.php"))
